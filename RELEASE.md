@@ -38,7 +38,7 @@ To publish, tag a commit that is on `main` with `v` plus exactly that version, t
 approve the protected `pypi` deployment:
 
 ```sh
-git tag -a vX.Y.Z <main-sha> -m vX.Y.Z && git push origin vX.Y.Z
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-files   # checks, tags v<__version__> on main, follows the run, confirms PyPI
 ```
 
 The tag push runs the workflow. `build-and-verify` first requires the tag to equal
