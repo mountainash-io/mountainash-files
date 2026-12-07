@@ -4,7 +4,7 @@
 
 `build-and-release-package.yml` deliberately separates the branch-aware,
 sibling-wheel **development rehearsal** from public-PyPI readiness. The rehearsal
-builds approved settings, secrets, auth-client, and transport sibling wheels from
+builds approved settings, auth-client, and transport sibling wheels from
 checked-out sources, then verifies files' wheel and an sdist-derived wheel in fresh
 external environments. Its evidence records artifact hashes, sibling revisions and
 hashes, install reports, module origins, and full/direct SBOMs. Runtime dependency
@@ -27,24 +27,31 @@ For a no-publication public-only rehearsal on any allowed branch:
 
 ```sh
 gh workflow run build-and-release-package.yml --repo mountainash-io/mountainash-files \
-  --ref develop -f verify_public=true -f publish=false \
-  -f release_type=production -f fallback_branch=develop
+  --ref develop -f verify_public=true -f fallback_branch=develop
 ```
 
-Open PRs and default manual runs are development-rehearsal-only. Merging a PR performs
-no release action: no tag, no GitHub release, and no wheels-repository PR. The only
-release action is a manual `main` run with `publish=true`, approved in the protected
-`pypi` environment. Generated version suffixes are not committed.
+Open PRs and manual runs are rehearsal-only and never upload. Merging a PR performs
+no release action. Versions are the PEP 440 string in
+`src/mountainash_files/__version__.py` (e.g. `0.1.0`); CalVer is retired.
 
-Manual runs expose independent `publish` (PyPI) and
-`verify_public` flags, both false by default, plus `release_type` (`production`,
-`rc`, or `beta`) and `fallback_branch` (`develop` or `main`). Publication requires
-an authorized manual `main` run with `publish=true`, `release_type=production`,
-both a successful public-only gate and protected-environment approval. It uploads
-the exact verified wheel/sdist with unchanged OIDC and hash confirmation; no
-rebuild, asset replacement, or `skip-existing` fallback is used. Post-publication
-installation accepts only `distribution==version` from public PyPI and rejects
-every local/non-public dependency source.
+To publish, tag a commit that is on `main` with `v` plus exactly that version, then
+approve the protected `pypi` deployment:
+
+```sh
+../mountainash-central/05.devops/releases/shared/release.sh mountainash-files   # checks, tags v<__version__> on main, follows the run, confirms PyPI
+```
+
+The tag push runs the workflow. `build-and-verify` first requires the tag to equal
+`v<__version__>`, the version to be canonical PEP 440, and the tagged commit to be an
+ancestor of `origin/main`. `preflight-pypi-environment` requires reviewers on `pypi`
+and exactly one deployment policy, the tag pattern `v*` (no branch policies).
+`verify-public` must pass, and the `publish` job (the only one with `id-token: write`)
+then waits for environment approval. It uploads the exact verified wheel/sdist with
+unchanged OIDC and hash confirmation; no rebuild, asset replacement, or
+`skip-existing` fallback is used. Post-publication installation accepts only
+`distribution==version` from public PyPI and rejects every local/non-public
+dependency source. Manual runs expose `verify_public` (false by default) and
+`fallback_branch` (`develop` or `main`); tag pushes use `main` as the fallback.
 
 See the [shared release procedures](https://github.com/mountainash-io/mountainash-central/blob/main/05.devops/releases/shared/README.md)
 for the distinction between source/wheelhouse rehearsal, public-only readiness, and
