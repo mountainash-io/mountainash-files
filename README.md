@@ -27,8 +27,15 @@ Tabular reads return Arrow tables by default, with Python records available on r
 
 Requires **Python 3.12+**, **PyArrow 16+** and `mountainash-transport` 0.1.
 
-This README describes the **unpublished 0.1.0 candidate**. Until the runtime
-dependency chain is public, install the development checkouts together. From
+```bash
+python -m pip install mountainash-files
+```
+
+Install with extras by quoting the extras, for example
+`python -m pip install "mountainash-files[xlsx]"`. Missing optional
+dependencies raise `MissingDependencyError` with installation guidance.
+
+To work on the package itself, install the development checkouts together. From
 the directory that will contain the repositories:
 
 ```bash
@@ -54,8 +61,7 @@ python -m pip install -e ../mountainash-settings -e ../mountainash-auth-client \
 | `[all]` | All of the above |
 
 To include extras during the source install, replace `-e .` with, for example,
-`-e '.[xlsx]'`. Missing optional dependencies raise `MissingDependencyError`
-with installation guidance.
+`-e '.[xlsx]'`.
 
 ## Quick start
 

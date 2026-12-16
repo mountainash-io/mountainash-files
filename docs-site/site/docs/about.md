@@ -10,7 +10,7 @@ description: 'What mountainash-files is for, where it fits in the mountainash ec
 **PyArrow, Polars and the format libraries read each file type. mountainash-files puts one spec-driven API in front of them, on any store mountainash-transport reaches.**
 
 !!! warning "Experimental"
-    mountainash-files 0.1.0 is experimental and not yet ready for production use. Its APIs can change between versions, and it is not yet published on PyPI.
+    mountainash-files is experimental and not yet ready for production use. Its APIs can change between versions.
 
 ## What it is for
 
