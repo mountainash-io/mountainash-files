@@ -63,7 +63,8 @@ Named profiles without custom secret references continue to use
 `MOUNTAINASH_PROFILES_CONFIG`. Applications using custom secret references must
 select a reader at their boundary as shown above.
 
-The coordinated development baseline is **0.1.0**, with transport and its
-forwarded extras bounded to `>=0.1.0,<0.2`. Hatch selects sibling source checkouts;
-verification records the exact commits and artifact hashes. Publication remains
-a separate gate from develop integration. See [release procedures](../RELEASE.md).
+The coordinated development baseline is **0.1.0**. Transport and its forwarded
+extras declare a floor of `>=0.1.0` without an upper cap; this takes effect in the
+next release. Hatch selects sibling source checkouts; verification records the
+exact commits and artifact hashes. Publication remains a separate gate from
+develop integration. See [release procedures](../RELEASE.md).
