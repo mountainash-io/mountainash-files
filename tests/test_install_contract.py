@@ -18,7 +18,7 @@ def test_supported_python_matches_migrated_transport():
     assert "3.13" in supported
 
 
-def test_transport_dependency_and_forwarded_extras_share_candidate_range():
+def test_transport_dependency_and_forwarded_extras_share_floor_only_range():
     requirements = [
         Requirement(raw)
         for raw in metadata("mountainash-files").get_all("Requires-Dist", [])
@@ -41,8 +41,7 @@ def test_transport_dependency_and_forwarded_extras_share_candidate_range():
         assert req.marker is None or req.marker.evaluate({"extra": extra})
         assert "0.1.0" in req.specifier  # 0.1.0 carries LocationPolicy (backlog 381; version reset from 0.1.1)
         assert "0.0.9" not in req.specifier
-        assert "0.2.0" not in req.specifier
-        assert "26.7.0" not in req.specifier
+        assert req.specifier == SpecifierSet(">=0.1.0")
     assert all(canonicalize_name(req.name) != "mountainash-secrets" for req in requirements)
 
 
